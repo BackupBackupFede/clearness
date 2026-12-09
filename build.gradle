@@ -11,6 +11,9 @@ def MC = rootProject.minecraft_version
 // client jar), never guessed: 1.21.1 = 34, 26.2 = 88, 26.3 = 97 - the steps are not regular.
 // Version ranges are bounded on BOTH sides so each jar serves its own line only.
 def MATRIX = [
+    "26.4"  : [neoform: "26.4-1",                 neo: "26.4.0.0-beta",  loader: "0.20.1",  java: 25, obfuscated: false,
+               fabricMcDep: ">=26.4 <26.5",       neoMcDep: "[26.4,26.5)",   neoDep: "[26.4.0.0-beta,)", packFormat: 104,
+               fabricApi: "0.169.2+26.4", since264: true],
     "26.3"  : [neoform: "26.3-1",                 neo: "26.3.0.10-beta", loader: "0.19.5",  java: 25, obfuscated: false,
                fabricMcDep: ">=26.3 <26.4",       neoMcDep: "[26.3,26.4)",   neoDep: "[26.3,)",       packFormat: 97,
                fabricApi: "0.161.0+26.3"],
@@ -42,6 +45,10 @@ rootProject.ext {
     // fabric-resource-loader-v0. Without it a Fabric client mounts "vanilla" only, and every
     // texture and lang file in this mod is silently ignored. NeoForge needs no equivalent.
     fabricApiVersion = V.fabricApi
+    // 26.4 reworked commands (dispatcher hidden and frozen at construction, only serialisable
+    // argument types and permission checks) and dropped StructureStart.isValid(). Lines with this flag
+    // compile src/main/java-since264, the others src/main/java-before264; the same classes live in both.
+    since264       = V.since264 ?: false
     useFabricApi   = rootProject.use_fabric_api.toBoolean()
 }
 
