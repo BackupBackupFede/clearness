@@ -25,7 +25,7 @@ public final class ClearnessCommand {
         dispatcher.register(Commands.literal("clearness")
                 // Operators only. 26.x replaced integer permission levels with
                 // named permission checks; gamemasters == the old level 2.
-                .requires(source -> Compat.hasPermission(source, 2))
+                .requires(Compat.requiresLevel(2))
                 .then(Commands.literal("start")
                         .executes(ctx -> start(ctx.getSource(), BlockPos.containing(ctx.getSource().getPosition())))
                         .then(Commands.argument("position", BlockPosArgument.blockPos())

@@ -17,6 +17,7 @@ neoForge {
 // vanilla method changes SHAPE (a parameter added), a mixin handler has to change with it, because
 // a handler's parameters must mirror the target's exactly. Only one folder is compiled.
 sourceSets.main.java.srcDir rootProject.mcObfuscated ? 'src/main/java-legacy' : 'src/main/java-modern'
+sourceSets.main.java.srcDir rootProject.since264 ? 'src/main/java-since264' : 'src/main/java-before264'
 
 dependencies {
     // Both loaders bundle Mixin + MixinExtras, so common may use them (provided, not shipped).

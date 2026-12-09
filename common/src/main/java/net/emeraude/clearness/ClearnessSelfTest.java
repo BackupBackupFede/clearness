@@ -1,5 +1,6 @@
 package net.emeraude.clearness;
 
+import net.emeraude.clearness.compat.CommandTree;
 import com.mojang.authlib.GameProfile;
 import net.emeraude.clearness.state.ClearnessState;
 import net.emeraude.clearness.world.Monument;
@@ -61,7 +62,7 @@ public final class ClearnessSelfTest {
         }
         try {
             ServerLevel level = server.overworld();
-            check(failures, "commands", server.getCommands().getDispatcher().getRoot().getChild("clearness") == null ? "/clearness not registered" : null);
+            check(failures, "commands", !CommandTree.has(server, "clearness") ? "/clearness not registered" : null);
             check(failures, "hooks applied", hooks());
             ServerPlayer player = player(server, level);
             Monument.onPlayerJoin(server, player); // what the join hook calls

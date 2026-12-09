@@ -67,4 +67,9 @@ public final class Compat {
     public static int minY(ServerLevel level) {
         return level.getMinBuildHeight();
     }
+
+    /** Operator-level gate for Commands.requires() (1.21.1: a plain predicate is fine). */
+    public static java.util.function.Predicate<CommandSourceStack> requiresLevel(int level) {
+        return source -> source.hasPermission(level);
+    }
 }

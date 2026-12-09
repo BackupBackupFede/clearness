@@ -4,7 +4,7 @@ Something now waits far from spawn. Your compass knows where.
 What you do when you find it is your own affair.
 
 Server-side only. Players join with a vanilla client.
-Fabric and NeoForge, Minecraft 1.21.1, 26.2 and 26.3. No dependencies.
+Fabric and NeoForge, Minecraft 1.21.1, 26.2, 26.3 and 26.4. No dependencies.
 
 ## What happens
 

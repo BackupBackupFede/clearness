@@ -1,5 +1,6 @@
 package net.emeraude.clearness.logic;
 
+import net.emeraude.clearness.compat.Structures;
 import net.emeraude.clearness.compat.Compat;
 import net.emeraude.clearness.ClearnessConfig;
 import net.minecraft.core.BlockPos;
@@ -87,7 +88,7 @@ public final class StructureProtector {
 
         List<BoundingBox> boxes = new ArrayList<>();
         for (StructureStart start : starts) {
-            if (!start.isValid()) {
+            if (!Structures.isReal(start)) {
                 continue;
             }
             for (StructurePiece piece : start.getPieces()) {
