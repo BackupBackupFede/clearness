@@ -1,5 +1,7 @@
 # Clearness
 
+[Download on Modrinth](https://modrinth.com/mod/clearness) · [All projects](https://github.com/BackupBackupFede)
+
 Something now waits far from spawn. Your compass knows where.
 What you do when you find it is your own affair.
 
@@ -59,3 +61,7 @@ Requires JDK 25 for the Gradle process (the 1.21.1 toolchain, Java 21, is downlo
 ## License
 
 MIT
+
+---
+
+See also: [drained](https://github.com/BackupBackupFede/drained) · [elite-enemies](https://github.com/BackupBackupFede/elite-enemies) · [xp-tonic](https://github.com/BackupBackupFede/xp-tonic)
